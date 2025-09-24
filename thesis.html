@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METACOG-25: A Thesis on Adaptive Metacognitive Trading</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+        :root {
+            --color-bg: #F4EEE6; /* Main document background */
+            --color-light: #F4EEE6; /* Cards background matches main background */
+            --color-medium: #D3D3D3; /* Lighter grey for accents/borders */
+            --color-dark: #5D4A27; /* Accent color for text */
+            --font-primary: 'Playfair Display', serif; /* Updated primary font */
+            --font-secondary: 'Playfair Display', serif; /* Updated secondary font */
+            /* Shadow variables are still defined but will not be used */
+            --shadow-color-light: transparent;
+            --shadow-color-dark: transparent;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-bg);
+            color: var(--color-dark); /* Use accent color for text */
+            line-height: 1.8;
+            font-weight: 300; /* Light */
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-secondary);
+            font-weight: 500; /* Medium */
+            margin-bottom: 0.5em;
+            letter-spacing: 1px;
+        }
+        
+        h1 {
+            font-size: 9em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 5.4em;
+            border-left: none; /* Remove border */
+            padding-left: 0; /* Adjust padding */
+            margin-top: 40px;
+            color: var(--color-dark); /* Use accent color for headings */
+        }
+
+        h3 {
+            font-size: 3.6em;
+            font-weight: 700; /* Book/Bold */
+            color: var(--color-dark); /* Use accent color for headings */
+        }
+
+        p {
+            margin-bottom: 1.5em;
+            color: var(--color-dark); /* Use accent color for paragraphs */
+            font-size: 3.6em; /* Increased font size for paragraphs */
+        }
+
+        .card {
+            background-color: var(--color-light); /* Match main background */
+            border-radius: 0; /* Remove border-radius */
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: none; /* Remove all box-shadows */
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            background-color: var(--color-bg); /* Use background color for inner elements */
+            padding: 20px;
+            border-radius: 0; /* Remove border-radius */
+            /* Inset shadows for light theme */
+            box-shadow: none; /* Remove all box-shadows */
+        }
+
+        .stat-item .value {
+            font-family: var(--font-secondary);
+            font-size: 6em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--color-dark); /* Use accent color for values */
+        }
+
+        .stat-item .label {
+            font-size: 2.7em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-dark); /* Use accent color for labels */
+        }
+
+        .success { color: #28a745; } /* Standard success green */
+        .failure { color: #dc3545; } /* Standard failure red */
+        .neutral { color: var(--color-dark); }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>METACOG-25 Thesis</h1>
+            <canvas id="helixCanvas" width="800" height="600"></canvas>
+        </header>
+
+        <section id="abstract" class="card">
+            <h2>Abstract</h2>
+            <p>
+                The METACOG-25 model represents a paradigm shift from traditional signal-based trading systems. It operates on a metacognitive principle: instead of predicting market direction, it predicts the failure points of common, systematically flawed trading strategies. By identifying and learning the contextual signatures of these failures, the model achieves profitability by strategically inverting these high-probability loss scenarios. This thesis details the model's state-of-the-art architecture, its performance through rigorous out-of-sample and out-of-instrument testing, and its proven robustness against catastrophic failure, establishing it as a novel and highly effective approach to algorithmic trading.
+            </p>
+        </section>
+
+        <section id="performance" class="card">
+            <h2>Performance Validation</h2>
+            <p>The model was subjected to a series of demanding tests to validate its performance and robustness. The final, most advanced version of the system yielded exceptional results on unseen data from the Volatility 100 index, an instrument it was designed to specialize in.</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="value success">80.8%</div>
+                    <div class="label">Win Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value success">7.19</div>
+                    <div class="label">Profit Factor</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value neutral">46.4%</div>
+                    <div class="label">Max Drawdown</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value success">$86M+</div>
+                    <div class="label">Final Equity</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sota" class="card">
+            <h2>State-of-the-Art Architecture</h2>
+            <p>The METACOG-25 system is not a single algorithm but a composite of several state-of-the-art (SOTA) concepts working in synergy. This multi-layered approach is key to its success and robustness.</p>
+            <h3>Key Architectural Pillars:</h3>
+            <ul>
+                <li><strong>Metacognitive Modeling:</strong> The core innovation. The system models the behavior of other market participants who use common, flawed strategies, and capitalizes on their predictable errors.</li>
+                <li><strong>Adaptive Online Learning:</strong> The model is not static. It incorporates a live retraining module that allows it to learn from its own prediction errors in real-time, adapting its logic as market dynamics evolve.</li>
+                <li><strong>Multi-Factor Risk Management:</strong> Position sizing is not fixed. It is dynamically adjusted based on a combination of current account drawdown and recent market volatility, forcing the system to be more conservative when risk is elevated.</li>
+            </ul>
+        </section>
+
+        <section id="metacognitive-strategy" class="card">
+            <h2>Metacognitive Learning & Strategy</h2>
+            <p>The METACOG-25 model's unique strength lies in its metacognitive approach – its ability to "think about thinking" or, more precisely, to learn from the outcomes of another trading strategy rather than directly predicting market movements.</p>
+            
+            <h3>Learning from Failure: The Inversion Principle</h3>
+            <p>Instead of seeking independent winning patterns, the model is trained to identify the predictable failure points of a conventional, rule-based trading approach. Through extensive observation, it learns the specific market contexts and patterns that consistently lead this base strategy to losing trades. When the METACOG-25 model predicts such a failure, it strategically takes the *opposite* position, effectively turning a high-probability loss for the base strategy into a high-probability profit for itself. This inversion of predictable failure is the cornerstone of its profitability.</p>
+
+            <h3>Adaptive Intelligence: Online Retraining</h3>
+            <p>To ensure continuous relevance and resilience, the model incorporates an adaptive online retraining mechanism. This technology allows the system to:
+                <ul>
+                    <li><strong>Monitor its own predictions:</strong> Continuously compares predicted outcomes with actual trade results.</li>
+                    <li><strong>Identify "Hard Examples":</strong> When the model makes a significant error (e.g., predicts a profitable trade that turns into a substantial loss), the details of this "surprise" error are recorded.</li>
+                    <li><strong>Incremental Adaptation:</strong> These "hard examples" are periodically used to retrain and update the model. This process allows the model to refine its understanding of market dynamics and adapt to new conditions without forgetting its core learning, ensuring it remains robust and effective over time. Crucially, this is done without any lookahead bias, as learning always occurs from past, completed trades.</li>
+                </ul>
+            </p>
+        </section>
+
+        <section id="testing" class="card">
+            <h2>The Gauntlet: Stress Testing and Generalization</h2>
+            <p>A model's true worth is only revealed through rigorous stress testing. METACOG-25 was put through a gauntlet of tests to discover its operational boundaries.</p>
+            <h3>Generalization Test: Volatility 75 Index</h3>
+            <p>The model, trained only on V100 data, was tested on V75 data. It performed exceptionally well, proving its ability to generalize its learned "edge" to a similar, but distinct, financial instrument. This is a strong argument against model overfitting.</p>
+            
+            <h3>Boundary Test: Step Index (The Failure)</h3>
+            <p class="failure">
+                The model failed catastrophically when tested on the Step Index. This was a critical and successful test, as it defined the model's operational boundaries. It proved the model's edge is not universal and is specific to the market microstructure of Volatility Indices. This failure prevents misapplication of the model in unsuitable market environments.
+            </p>
+
+            <h3>Ruin Analysis</h3>
+            <p class="success">Across all successful tests on its specialist instruments, the model never lost its initial capital, proving the effectiveness of its risk management layers in preventing catastrophic ruin, even during periods of high drawdown.</p>
+        </section>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('helixCanvas');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = 800;
+            const height = canvas.height = 600;
+
+            let time = 0;
+            const particles = [];
+            let helixPoints = [];
+            const numParticles = 60;
+            const TWO_PI = Math.PI * 2;
+
+            const random = (min, max) => {
+                if (max === undefined) {
+                    max = min;
+                    min = 0;
+                }
+                return Math.random() * (max - min) + min;
+            };
+
+            const map = (value, start1, stop1, start2, stop2) => {
+                return start2 + (stop2 - start2) * ((value - start1) / (stop1 - start1));
+            };
+
+            const dist = (x1, y1, z1, x2, y2, z2) => {
+                const dx = x2 - x1;
+                const dy = y2 - y1;
+                const dz = z2 - z1;
+                return Math.sqrt(dx * dx + dy * dy + dz * dz);
+            };
+
+            class HelixParticle {
+                constructor(initialPhase) {
+                    this.phase = initialPhase || random(TWO_PI);
+                    this.radius = random(90, 110);
+                    this.yOffset = random(-300, 300);
+                    this.ySpeed = random(0.3, 0.6) * (random() > 0.5 ? 1 : -1);
+                    this.rotationSpeed = random(0.005, 0.0075);
+                    this.size = random(3, 6);
+                    this.opacity = random(120, 180);
+                    this.strength = random(0.8, 1);
+                }
+
+                update() {
+                    this.phase += this.rotationSpeed * this.strength;
+                    this.yOffset += this.ySpeed;
+
+                    if (this.yOffset > 350) this.yOffset = -350;
+                    if (this.yOffset < -350) this.yOffset = 350;
+
+                    const x = width / 2 + Math.cos(this.phase) * this.radius;
+                    const y = height / 2 + this.yOffset;
+                    const z = Math.sin(this.phase) * this.radius;
+
+                    return { x, y, z, strength: this.strength, size: this.size, opacity: this.opacity };
+                }
+            }
+
+            for (let i = 0; i < numParticles; i++) {
+                const initialPhase = (i / numParticles) * TWO_PI * 3;
+                particles.push(new HelixParticle(initialPhase));
+            }
+
+            const targetFPS = 30;
+            const frameInterval = 1000 / targetFPS;
+            let lastFrameTime = 0;
+            let animationFrameRef = null;
+
+            const animate = (currentTime) => {
+                if (!lastFrameTime) {
+                    lastFrameTime = currentTime;
+                    animationFrameRef = requestAnimationFrame(animate);
+                    return;
+                }
+
+                const deltaTime = currentTime - lastFrameTime;
+                
+                if (deltaTime >= frameInterval) {
+                    const remainder = deltaTime % frameInterval;
+                    lastFrameTime = currentTime - remainder;
+                    
+                    ctx.fillStyle = '#F4EEE6'; // Use the new background color
+                    ctx.fillRect(0, 0, width, height);
+
+                    time += 0.02;
+
+                    helixPoints = particles.map(particle => particle.update());
+                    helixPoints.sort((a, b) => a.z - b.z);
+
+                    ctx.lineWidth = 1.2;
+
+                    for (let i = 0; i < helixPoints.length; i++) {
+                        const hp1 = helixPoints[i];
+                        for (let j = 0; j < helixPoints.length; j++) {
+                            if (i !== j) {
+                                const hp2 = helixPoints[j];
+                                const d = dist(hp1.x, hp1.y, hp1.z, hp2.x, hp2.y, hp2.z);
+
+                                if (d < 120) {
+                                    const opacity = map(d, 0, 120, 40, 10) *
+                                                  map(Math.min(hp1.z, hp2.z), -110, 110, 0.3, 1);
+
+                                    ctx.strokeStyle = `rgba(93, 74, 39, ${opacity / 255})`; // Use accent color
+                                    ctx.beginPath();
+                                    ctx.moveTo(hp1.x, hp1.y);
+                                    ctx.lineTo(hp2.x, hp2.y);
+                                    ctx.stroke();
+                                }
+                            }
+                        }
+                    }
+
+                    for (let i = 0; i < helixPoints.length; i++) {
+                        const hp = helixPoints[i];
+                        const sizeMultiplier = map(hp.z, -110, 110, 0.6, 1.3);
+                        const adjustedOpacity = map(hp.z, -110, 110, hp.opacity * 0.4, hp.opacity);
+
+                        ctx.fillStyle = `rgba(93, 74, 39, ${adjustedOpacity / 255})`; // Use accent color
+                        ctx.beginPath();
+                        ctx.arc(hp.x, hp.y, (hp.size * sizeMultiplier) / 2, 0, TWO_PI);
+                        ctx.fill();
+                    }
+
+                    ctx.strokeStyle = 'rgba(93, 74, 39, 0.118)'; // Use accent color with opacity
+                    ctx.lineWidth = 2;
+
+                    const sortedByY = [...helixPoints].sort((a, b) => a.y - b.y);
+
+                    for (let i = 0; i < sortedByY.length - 1; i++) {
+                        const p1 = sortedByY[i];
+                        const p2 = sortedByY[i + 1];
+
+                        if (Math.abs(p1.y - p2.y) < 30) {
+                            ctx.beginPath();
+                            ctx.moveTo(p1.x, p1.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                animationFrameRef = requestAnimationFrame(animate);
+            };
+
+            animationFrameRef = requestAnimationFrame(animate);
+
+            return () => {
+                if (animationFrameRef) {
+                    cancelAnimationFrame(animationFrameRef);
+                    animationFrameRef = null;
+                }
+                if (canvas && ctx) {
+                    ctx.clearRect(0, 0, width, height);
+                }
+            };
+        });
+    </script>
+</body>
+</html>

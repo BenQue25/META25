@@ -1,0 +1,91 @@
+{
+  "colors": [
+    {
+      "hex": "#EFF2F9"
+    },
+    {
+      "hex": "#E4EBF1"
+    },
+    {
+      "hex": "#B5BFC6"
+    },
+    {
+      "hex": "#6E7F8D"
+    }
+  ],
+  "shadows": {
+    "definitions": [
+      {
+        "name": "Shadow 1",
+        "color": "#FAFBFF",
+        "opacity": "100%"
+      },
+      {
+        "name": "Shadow 2",
+        "color": "#161B1D",
+        "opacity": "23%"
+      }
+    ],
+    "types": {
+      "inner": [
+        {
+          "name": "Shadow 1",
+          "x_y": -5,
+          "blur": 10
+        },
+        {
+          "name": "Shadow 2",
+          "x_y": 5,
+          "blur": 10
+        }
+      ],
+      "outer": [
+        {
+          "name": "Shadow 1",
+          "x_y": -5,
+          "blur": 10
+        },
+        {
+          "name": "Shadow 2",
+          "x_y": 5,
+          "blur": 10
+        },
+        {
+          "name": "Shadow 1",
+          "x_y": -10,
+          "blur": 20
+        },
+        {
+          "name": "Shadow 2",
+          "x_y": 10,
+          "blur": 20
+        },
+        {
+          "name": "Shadow 1",
+          "x_y": -20,
+          "blur": 40
+        },
+        {
+          "name": "Shadow 2",
+          "x_y": 20,
+          "blur": 40
+        }
+      ]
+    }
+  },
+  "fonts": [
+    {
+      "family": "Campton",
+      "weights": [
+        "Book",
+        "Light"
+      ]
+    },
+    {
+      "family": "Avenir Next",
+      "weights": [
+        "Medium"
+      ]
+    }
+  ]
+}
